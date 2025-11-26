@@ -1,0 +1,24 @@
+version: '3.3'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000" # Expose backend on port 8000
+    volumes:
+      - ./backend:/app
+    environment:
+      # Pass environment variables needed by your Python app
+      - GCP_PROJECT=${GCP_PROJECT}
+      - GCP_LOCATION=${GCP_LOCATION}
+      # Add other secrets like SNOWFLAKE_USER, etc.
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080" # Serve frontend on port 8080
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
